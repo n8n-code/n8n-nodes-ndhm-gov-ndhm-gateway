@@ -1,0 +1,15 @@
+export { userAuthDescription } from './user-auth';
+export { profileDescription } from './profile';
+export { discoveryDescription } from './discovery';
+export { linkDescription } from './link';
+export { consentFlowDescription } from './consent-flow';
+export { dataFlowDescription } from './data-flow';
+export { identificationDescription } from './identification';
+export { monitoringDescription } from './monitoring';
+export { sessionsDescription } from './sessions';
+export { subscriptionsDescription } from './subscriptions';
+export { servicesDescription } from './services';
+export { cmFacingDescription } from './cm-facing';
+export { hiuFacingDescription } from './hiu-facing';
+export { hipFacingDescription } from './hip-facing';
+export { patientNotificationDescription } from './patient-notification';
