@@ -15,8 +15,8 @@ export const userAuthDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "POST V 0 5 Users Auth Confirm",
-					"value": "POST V 0 5 Users Auth Confirm",
+					"name": "POST v0 5 Users Auth Confirm",
+					"value": "POST v0 5 Users Auth Confirm",
 					"action": "Confirmation request sending token, otp or other authentication details from HIP/HIU for confirmation",
 					"description": "This API is called by HIP/HIUs to confirm authentication of users. The transactionId returned by the previous callback API /users/auth/on-init must be sent. If Authentication is successful the callback API will send an \"access token\" for subsequent purpose specific API calls. Note only **credential.authCode** or **credential.demographic** should be sent\n  1. demographic details are only required for  demographic auth as of now. \n  2. demographic details are required only in MEDIATED cases and if the **auth.mode** so demands. e.g. if **auth.mode** is DEMOGRAPHICS. Usually for demographic authentication, the name, gender and DOB must be exactly as specified in User Account.\n  3. demographic.identifier is optional, however maybe required if authentication so mandates. \n  4. credential.authCode is required for other MEDIATED authentication like MOBILE_OTP, AADHAAR_OTP. \n",
 					"routing": {
@@ -27,8 +27,8 @@ export const userAuthDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Users Auth Fetch Modes",
-					"value": "POST V 0 5 Users Auth Fetch Modes",
+					"name": "POST v0 5 Users Auth Fetch Modes",
+					"value": "POST v0 5 Users Auth Fetch Modes",
 					"action": "Get a patient's authentication modes relevant to specified purpose",
 					"description": "This API is meant for identify supported authentication modes for a patient given a specific purpose\n",
 					"routing": {
@@ -39,8 +39,8 @@ export const userAuthDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Users Auth Init",
-					"value": "POST V 0 5 Users Auth Init",
+					"name": "POST v0 5 Users Auth Init",
+					"value": "POST v0 5 Users Auth Init",
 					"action": "Initialize authentication from HIP",
 					"description": "This API is called by HIPs to initiate authentication of users. A transactionId is retuned by the corresponding callback API for confirmation of user auth.\n",
 					"routing": {
@@ -51,8 +51,8 @@ export const userAuthDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Users Auth Notify",
-					"value": "POST V 0 5 Users Auth Notify",
+					"name": "POST v0 5 Users Auth Notify",
+					"value": "POST v0 5 Users Auth Notify",
 					"action": "notification API in case of DIRECT mode of authentication by the CM",
 					"description": "This API is called by CM to confirm authentication of users. The transactionId returned is same as that passed in /auth/on-init. The \"auth.status\" conveys whether the request was GRANTED or DENIED.\n\n  1. **auth.accessToken** - is specific to the purpose mentioned in the /auth/init. This token needs to be used for initiating the intended action. For example for HIP initiated linking of care-contexts\n  2. **NOTE**, only one of **X-HIP-ID** or **X-HIU-ID** will be sent as part of header, not both.\n  3. The payload is conditional to the purpose of auth. If purpose specified in /auth/init is KYC or KYC_AND_LINK, then patient details are passed. **auth.accessToken** is passed only if the purpose is LINK or KYC_AND_LINK.\n",
 					"routing": {
@@ -63,8 +63,8 @@ export const userAuthDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Users Auth On Confirm",
-					"value": "POST V 0 5 Users Auth On Confirm",
+					"name": "POST v0 5 Users Auth On Confirm",
+					"value": "POST v0 5 Users Auth On Confirm",
 					"action": "callback API for /auth/confirm (in case of MEDIATED auth) to confirm user authentication or not",
 					"description": "This API is called by CM to confirm authentication of users.\n\n  1. **auth.accessToken** - is specific to the purpose mentioned in the /auth/init. This token needs to be used for initiating the intended action. For example for HIP initiated linking of care-contexts\n  2. **NOTE**, only one of **X-HIP-ID** or **X-HIU-ID** will be sent as part of header, not both.     \n",
 					"routing": {
@@ -75,8 +75,8 @@ export const userAuthDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Users Auth On Fetch Modes",
-					"value": "POST V 0 5 Users Auth On Fetch Modes",
+					"name": "POST v0 5 Users Auth On Fetch Modes",
+					"value": "POST v0 5 Users Auth On Fetch Modes",
 					"action": "Identification result for a consent-manager user-id",
 					"description": "If a patient is found then **auth** attribute contains the supported modes for the specified purpose. \nOtherwise, error is raised for invalid requests or for non-existent id.\nNote in addition to the \"Authorization\" header, one of the following headers must be specified\n1. **X-HIU-ID** if the requester is HIU (identified from /auth/fetch-modes requester.id)\n2. **X-HIP-ID** if the requester is HIP (identified from /auth/fetch-modes requester.id)\n",
 					"routing": {
@@ -87,8 +87,8 @@ export const userAuthDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Users Auth On Init",
-					"value": "POST V 0 5 Users Auth On Init",
+					"name": "POST v0 5 Users Auth On Init",
+					"value": "POST v0 5 Users Auth On Init",
 					"action": "Response to user authentication initialization from HIP",
 					"description": "If the patient's id is valid, CM will return a transactionId as initialization of user auth. If the request is valid, then 'auth.mode' will convey how the authentication should be done. The authentication can be *mediated* or *direct*. For mediated authentication modes, HIP or HIU is epected to send over relevant code (OTP/token) or demographic info via subsequent API call to /auth/confirm. for direct authentication case, CM will notify requester through/users/auth/notify API. \n\n  1. **auth.mode** conveys whats the mode of authentication is, and what is expected from HIP/HIU in the subsequent /auth/confirm API call. Possible values \n      1. MOBILE_OTP - auth via OTP to registered mobile. Mediated. \n      2. AADHAAR_OTP - auth initiated with Aadhaar with OTP. Mediated. \n      3. DEMOGRAPHICS - auth initiated with demographic verification\n      4. DIRECT - for authentication directly with the patient. e.g. Mobile App, SMS. In this case, the HIP/HIU is not expected to call subsequent /auth/confirm call. CM will do direct authentication with the User (e.g. Mobile App, SMS etc) and will notify requester\n  2. **meta.expiry** conveys the expiry time of the token and the authentication session\n  3. **NOTE**, only one of **X-HIP-ID** or **X-HIU-ID** will be sent as part of header, not both. \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \nThe error section in the body, represents the potential errors that may have occurred. Possible reasons:\n  1. Patient id is invalid\n",
 					"routing": {
@@ -99,8 +99,8 @@ export const userAuthDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Users Auth On Notify",
-					"value": "POST V 0 5 Users Auth On Notify",
+					"name": "POST v0 5 Users Auth On Notify",
+					"value": "POST v0 5 Users Auth On Notify",
 					"action": "callback API by HIU/HIPs as acknowledgement of auth notification",
 					"description": "This API is called by HIU/HIPs to confirm acknowledgement for receipt of auth notification is case of DIRECT authentication. \n",
 					"routing": {
@@ -127,7 +127,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Confirm"
+						"POST v0 5 Users Auth Confirm"
 					]
 				}
 			}
@@ -152,7 +152,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Confirm"
+						"POST v0 5 Users Auth Confirm"
 					]
 				}
 			}
@@ -177,7 +177,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Confirm"
+						"POST v0 5 Users Auth Confirm"
 					]
 				}
 			}
@@ -203,14 +203,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Confirm"
+						"POST v0 5 Users Auth Confirm"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -229,7 +229,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Confirm"
+						"POST v0 5 Users Auth Confirm"
 					]
 				}
 			}
@@ -255,14 +255,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Confirm"
+						"POST v0 5 Users Auth Confirm"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Transaction Id",
+			"displayName": "Transaction ID",
 			"name": "transactionId",
 			"type": "string",
 			"default": "",
@@ -280,7 +280,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Confirm"
+						"POST v0 5 Users Auth Confirm"
 					]
 				}
 			}
@@ -299,7 +299,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Fetch Modes"
+						"POST v0 5 Users Auth Fetch Modes"
 					]
 				}
 			}
@@ -324,7 +324,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Fetch Modes"
+						"POST v0 5 Users Auth Fetch Modes"
 					]
 				}
 			}
@@ -349,7 +349,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Fetch Modes"
+						"POST v0 5 Users Auth Fetch Modes"
 					]
 				}
 			}
@@ -374,14 +374,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Fetch Modes"
+						"POST v0 5 Users Auth Fetch Modes"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -400,7 +400,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Fetch Modes"
+						"POST v0 5 Users Auth Fetch Modes"
 					]
 				}
 			}
@@ -426,7 +426,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Fetch Modes"
+						"POST v0 5 Users Auth Fetch Modes"
 					]
 				}
 			}
@@ -445,7 +445,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Init"
+						"POST v0 5 Users Auth Init"
 					]
 				}
 			}
@@ -470,7 +470,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Init"
+						"POST v0 5 Users Auth Init"
 					]
 				}
 			}
@@ -495,7 +495,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Init"
+						"POST v0 5 Users Auth Init"
 					]
 				}
 			}
@@ -520,14 +520,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Init"
+						"POST v0 5 Users Auth Init"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -546,7 +546,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Init"
+						"POST v0 5 Users Auth Init"
 					]
 				}
 			}
@@ -572,7 +572,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Init"
+						"POST v0 5 Users Auth Init"
 					]
 				}
 			}
@@ -591,7 +591,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Notify"
+						"POST v0 5 Users Auth Notify"
 					]
 				}
 			}
@@ -616,7 +616,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Notify"
+						"POST v0 5 Users Auth Notify"
 					]
 				}
 			}
@@ -641,7 +641,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Notify"
+						"POST v0 5 Users Auth Notify"
 					]
 				}
 			}
@@ -666,7 +666,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Notify"
+						"POST v0 5 Users Auth Notify"
 					]
 				}
 			}
@@ -691,14 +691,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Notify"
+						"POST v0 5 Users Auth Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -717,7 +717,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Notify"
+						"POST v0 5 Users Auth Notify"
 					]
 				}
 			}
@@ -743,7 +743,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth Notify"
+						"POST v0 5 Users Auth Notify"
 					]
 				}
 			}
@@ -762,7 +762,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -787,7 +787,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -812,7 +812,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -837,7 +837,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -862,7 +862,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -886,14 +886,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -912,7 +912,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -937,7 +937,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -963,7 +963,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Confirm"
+						"POST v0 5 Users Auth On Confirm"
 					]
 				}
 			}
@@ -982,7 +982,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1007,7 +1007,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1032,7 +1032,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1057,7 +1057,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1081,7 +1081,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1105,14 +1105,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1131,7 +1131,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1156,7 +1156,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1182,7 +1182,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Fetch Modes"
+						"POST v0 5 Users Auth On Fetch Modes"
 					]
 				}
 			}
@@ -1201,7 +1201,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1226,7 +1226,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1251,7 +1251,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1276,7 +1276,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1300,7 +1300,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1324,14 +1324,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1350,7 +1350,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1375,7 +1375,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1401,7 +1401,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Init"
+						"POST v0 5 Users Auth On Init"
 					]
 				}
 			}
@@ -1420,7 +1420,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}
@@ -1445,7 +1445,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}
@@ -1470,7 +1470,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}
@@ -1494,7 +1494,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}
@@ -1518,14 +1518,14 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1544,7 +1544,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}
@@ -1569,7 +1569,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}
@@ -1595,7 +1595,7 @@ export const userAuthDescription: INodeProperties[] = [
 						"User Auth"
 					],
 					"operation": [
-						"POST V 0 5 Users Auth On Notify"
+						"POST v0 5 Users Auth On Notify"
 					]
 				}
 			}

@@ -17,14 +17,14 @@ import { patientNotificationDescription } from './resources/patient-notification
 
 export class NdhmGovNdhmGateway implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'ndhm-gov-ndhm-gateway',
+		displayName: 'Ndhm Gov Ndhm Gateway',
 		name: 'N8nDevNdhmGovNdhmGateway',
 		icon: { light: 'file:./ndhm-gov-ndhm-gateway.svg', dark: 'file:./ndhm-gov-ndhm-gateway.dark.svg' },
 		group: ['input'],
 		version: 1,
 		subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
 		description: 'Gateway is the hub that routes/orchestrates the interaction between consent managers and API bridges. There are 5 categories of APIs; discovery, link, consent flow, data flow and monitoring. To re..',
-		defaults: { name: 'ndhm-gov-ndhm-gateway' },
+		defaults: { name: 'Ndhm Gov Ndhm Gateway' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],

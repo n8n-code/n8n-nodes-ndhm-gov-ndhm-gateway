@@ -15,8 +15,8 @@ export const discoveryDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "POST V 0 5 Care Contexts Discover",
-					"value": "POST V 0 5 Care Contexts Discover",
+					"name": "POST v0 5 Care Contexts Discover",
+					"value": "POST v0 5 Care Contexts Discover",
 					"action": "Discover patient's accounts",
 					"description": "Request for patient care context discover, made by CM for a specific HIP. It is expected that HIP will subsequently return either zero or one patient record with (potentially masked) associated care contexts\n  1. **At least one of the verified identifier matches**\n  2. **Name (fuzzy), gender matches**\n  3. **If YoB was given, age band(+-2) matches**\n  4. **If unverified identifiers were given, one of them matches**\n  5. **If more than one patient records would be found after aforementioned steps, then patient who matches most verified and unverified identifiers would be returned.**\n  6. **If there would be still more than one patients (after ranking) error would be returned**\n  7. **Intended HIP should be able to resolve and identify results returned in the subsequent link confirmation request via the specified transactionId**\n  8. **Intended HIP should store the discovery results with transactionId and care contexts discovered for subsequent link initiation**\n",
 					"routing": {
@@ -27,8 +27,8 @@ export const discoveryDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Care Contexts On Discover",
-					"value": "POST V 0 5 Care Contexts On Discover",
+					"name": "POST v0 5 Care Contexts On Discover",
+					"value": "POST v0 5 Care Contexts On Discover",
 					"action": "Response to patient's account discovery request",
 					"description": "Result of patient care-context discovery request at HIP end. If a matching patient found with zero or more care contexts associated, it is specified as result attribute. If the prior discovery request, resulted in errors then it is specified in the error attribute. Reasons of errors can be \n  1. **more than one definitive match for the given request** \n  2. **no verified identifer was specified**\n",
 					"routing": {
@@ -55,7 +55,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts Discover"
+						"POST v0 5 Care Contexts Discover"
 					]
 				}
 			}
@@ -80,7 +80,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts Discover"
+						"POST v0 5 Care Contexts Discover"
 					]
 				}
 			}
@@ -105,7 +105,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts Discover"
+						"POST v0 5 Care Contexts Discover"
 					]
 				}
 			}
@@ -130,14 +130,14 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts Discover"
+						"POST v0 5 Care Contexts Discover"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "499a5a4a-7dda-4f20-9b67-e24589627061",
@@ -156,7 +156,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts Discover"
+						"POST v0 5 Care Contexts Discover"
 					]
 				}
 			}
@@ -182,14 +182,14 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts Discover"
+						"POST v0 5 Care Contexts Discover"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Transaction Id",
+			"displayName": "Transaction ID",
 			"name": "transactionId",
 			"type": "string",
 			"default": "",
@@ -208,7 +208,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts Discover"
+						"POST v0 5 Care Contexts Discover"
 					]
 				}
 			}
@@ -227,7 +227,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
@@ -252,7 +252,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
@@ -277,7 +277,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
@@ -301,7 +301,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
@@ -325,14 +325,14 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -351,7 +351,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
@@ -376,7 +376,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
@@ -402,14 +402,14 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Transaction Id",
+			"displayName": "Transaction ID",
 			"name": "transactionId",
 			"type": "string",
 			"default": "",
@@ -427,7 +427,7 @@ export const discoveryDescription: INodeProperties[] = [
 						"Discovery"
 					],
 					"operation": [
-						"POST V 0 5 Care Contexts On Discover"
+						"POST v0 5 Care Contexts On Discover"
 					]
 				}
 			}

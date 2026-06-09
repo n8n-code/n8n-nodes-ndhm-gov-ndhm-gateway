@@ -15,8 +15,8 @@ export const sessionsDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "GET V 0 5 Well Known Openid Configuration",
-					"value": "GET V 0 5 Well Known Openid Configuration",
+					"name": "GET v0 5 Well Known Openid Configuration",
+					"value": "GET v0 5 Well Known Openid Configuration",
 					"action": "Get openid configuration",
 					"description": "Get openid configuration",
 					"routing": {
@@ -27,8 +27,8 @@ export const sessionsDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "GET V 0 5 Certs",
-					"value": "GET V 0 5 Certs",
+					"name": "GET v0 5 Certs",
+					"value": "GET v0 5 Certs",
 					"action": "Get certs for JWT verification",
 					"description": "Get certs for JWT verification",
 					"routing": {
@@ -39,8 +39,8 @@ export const sessionsDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Sessions",
-					"value": "POST V 0 5 Sessions",
+					"name": "POST v0 5 Sessions",
+					"value": "POST v0 5 Sessions",
 					"action": "Get access token",
 					"description": "Get access token",
 					"routing": {
@@ -67,7 +67,7 @@ export const sessionsDescription: INodeProperties[] = [
 						"Sessions"
 					],
 					"operation": [
-						"GET V 0 5 Well Known Openid Configuration"
+						"GET v0 5 Well Known Openid Configuration"
 					]
 				}
 			}
@@ -86,7 +86,7 @@ export const sessionsDescription: INodeProperties[] = [
 						"Sessions"
 					],
 					"operation": [
-						"GET V 0 5 Certs"
+						"GET v0 5 Certs"
 					]
 				}
 			}
@@ -105,14 +105,14 @@ export const sessionsDescription: INodeProperties[] = [
 						"Sessions"
 					],
 					"operation": [
-						"POST V 0 5 Sessions"
+						"POST v0 5 Sessions"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Client Id",
+			"displayName": "Client ID",
 			"name": "clientId",
 			"type": "string",
 			"default": "",
@@ -130,7 +130,7 @@ export const sessionsDescription: INodeProperties[] = [
 						"Sessions"
 					],
 					"operation": [
-						"POST V 0 5 Sessions"
+						"POST v0 5 Sessions"
 					]
 				}
 			}
@@ -155,7 +155,7 @@ export const sessionsDescription: INodeProperties[] = [
 						"Sessions"
 					],
 					"operation": [
-						"POST V 0 5 Sessions"
+						"POST v0 5 Sessions"
 					]
 				}
 			}
@@ -190,7 +190,7 @@ export const sessionsDescription: INodeProperties[] = [
 						"Sessions"
 					],
 					"operation": [
-						"POST V 0 5 Sessions"
+						"POST v0 5 Sessions"
 					]
 				}
 			}
@@ -214,7 +214,7 @@ export const sessionsDescription: INodeProperties[] = [
 						"Sessions"
 					],
 					"operation": [
-						"POST V 0 5 Sessions"
+						"POST v0 5 Sessions"
 					]
 				}
 			}

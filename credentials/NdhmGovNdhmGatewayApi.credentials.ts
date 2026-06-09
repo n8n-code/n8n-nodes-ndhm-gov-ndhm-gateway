@@ -8,7 +8,7 @@ import type {
 export class NdhmGovNdhmGatewayApi implements ICredentialType {
 	name = 'N8nDevNdhmGovNdhmGatewayApi';
 
-	displayName = 'ndhm-gov-ndhm-gateway API';
+	displayName = 'Ndhm Gov Ndhm Gateway API';
 
 	icon: Icon = { light: 'file:../nodes/NdhmGovNdhmGateway/ndhm-gov-ndhm-gateway.svg', dark: 'file:../nodes/NdhmGovNdhmGateway/ndhm-gov-ndhm-gateway.dark.svg' };
 
@@ -22,7 +22,7 @@ export class NdhmGovNdhmGatewayApi implements ICredentialType {
 			default: 'https://dev.ndhm.gov.in/gateway',
 			required: true,
 			placeholder: 'https://dev.ndhm.gov.in/gateway',
-			description: 'The base URL of your ndhm-gov-ndhm-gateway API server',
+			description: 'The base URL of your Ndhm Gov Ndhm Gateway API server',
 		},
 		{
 			displayName: 'API Key',

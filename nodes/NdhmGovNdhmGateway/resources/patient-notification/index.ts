@@ -15,8 +15,8 @@ export const patientNotificationDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "POST V 0 5 Patients Sms Notify",
-					"value": "POST V 0 5 Patients Sms Notify",
+					"name": "POST v0 5 Patients Sms Notify",
+					"value": "POST v0 5 Patients Sms Notify",
 					"action": "API for HIP to send SMS notifications to patients",
 					"description": "API to send SMS notifications to patient with custom deeplink.\n",
 					"routing": {
@@ -27,8 +27,8 @@ export const patientNotificationDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Patients Sms On Notify",
-					"value": "POST V 0 5 Patients Sms On Notify",
+					"name": "POST v0 5 Patients Sms On Notify",
+					"value": "POST v0 5 Patients Sms On Notify",
 					"action": "Acknowledgment response for SMS notification sent to patient by HIP",
 					"description": "If the SMS notification is successfully sent to patient then \"status\" will be \"ACKNOWLEDGED\" with no error.\nIf the SMS notification is failed then \"status\" will be \"ERRORED\" with error.\n",
 					"routing": {
@@ -55,7 +55,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms Notify"
+						"POST v0 5 Patients Sms Notify"
 					]
 				}
 			}
@@ -80,7 +80,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms Notify"
+						"POST v0 5 Patients Sms Notify"
 					]
 				}
 			}
@@ -105,7 +105,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms Notify"
+						"POST v0 5 Patients Sms Notify"
 					]
 				}
 			}
@@ -130,14 +130,14 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms Notify"
+						"POST v0 5 Patients Sms Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -156,7 +156,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms Notify"
+						"POST v0 5 Patients Sms Notify"
 					]
 				}
 			}
@@ -182,7 +182,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms Notify"
+						"POST v0 5 Patients Sms Notify"
 					]
 				}
 			}
@@ -201,7 +201,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}
@@ -226,7 +226,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}
@@ -251,7 +251,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}
@@ -275,14 +275,14 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -301,7 +301,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}
@@ -326,7 +326,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}
@@ -360,7 +360,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}
@@ -386,7 +386,7 @@ export const patientNotificationDescription: INodeProperties[] = [
 						"Patient Notification"
 					],
 					"operation": [
-						"POST V 0 5 Patients Sms On Notify"
+						"POST v0 5 Patients Sms On Notify"
 					]
 				}
 			}

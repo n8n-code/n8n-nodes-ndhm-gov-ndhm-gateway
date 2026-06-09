@@ -15,8 +15,8 @@ export const consentFlowDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "POST V 0 5 Consent Requests Init",
-					"value": "POST V 0 5 Consent Requests Init",
+					"name": "POST v0 5 Consent Requests Init",
+					"value": "POST v0 5 Consent Requests Init",
 					"action": "Create consent request",
 					"description": "Creates a consent request to get data about a patient by HIU user.",
 					"routing": {
@@ -27,8 +27,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consent Requests On Init",
-					"value": "POST V 0 5 Consent Requests On Init",
+					"name": "POST v0 5 Consent Requests On Init",
+					"value": "POST v0 5 Consent Requests On Init",
 					"action": "Response to consent request",
 					"description": "Result of consent request creation for a patient. **consentRequest.id** represents the consentrequest id created by CM. The result must contain either **consentRequest** or the **error** caused. <br/>\n  Reasons for error may be\n  * Invalid references (e.g patient id, hiu id), purpose, hiTypes, ranges, persmission\n",
 					"routing": {
@@ -39,8 +39,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consent Requests On Status",
-					"value": "POST V 0 5 Consent Requests On Status",
+					"name": "POST v0 5 Consent Requests On Status",
+					"value": "POST v0 5 Consent Requests On Status",
 					"action": "Result of consent request status",
 					"description": "Result of consent request done previously. Status of request can be GRANTED,  DENIED, EXPIRED. If the request was GRANTED, then \n",
 					"routing": {
@@ -51,8 +51,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consent Requests Status",
-					"value": "POST V 0 5 Consent Requests Status",
+					"name": "POST v0 5 Consent Requests Status",
+					"value": "POST v0 5 Consent Requests Status",
 					"action": "Get consent request status",
 					"description": "Get status of consent request done previously",
 					"routing": {
@@ -63,8 +63,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consents Fetch",
-					"value": "POST V 0 5 Consents Fetch",
+					"name": "POST v0 5 Consents Fetch",
+					"value": "POST v0 5 Consents Fetch",
 					"action": "Get consent artefact",
 					"description": "Get consent artefact",
 					"routing": {
@@ -75,8 +75,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consents Hip Notify",
-					"value": "POST V 0 5 Consents Hip Notify",
+					"name": "POST v0 5 Consents Hip Notify",
+					"value": "POST v0 5 Consents Hip Notify",
 					"action": "Consent notification",
 					"description": "Notification of consents to health information providers consent request granted, consent revoked, consent expired. Only the GRANTED, REVOKED and EXPIRED status notifications will be sent to HIP.\n  1. If consent is granted, status=GRANTED, then consentDetail contains the consent artefact details and signature is available. \n  2. If consent is revoked, then status=REVOKED, and consentId specifes which consent artefact is revoked. \n  3. If the consent has expired, then status=EXPIRED, and consentId specifies which consent artefact has expired. Note, this is also responsibility of the HIP to keep track of consent expiry. Any data request on expired consent artefact must not be done. \n",
 					"routing": {
@@ -87,8 +87,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consents Hip On Notify",
-					"value": "POST V 0 5 Consents Hip On Notify",
+					"name": "POST v0 5 Consents Hip On Notify",
+					"value": "POST v0 5 Consents Hip On Notify",
 					"action": "Consent notification",
 					"description": "This API is called by HIP as acknowledgement to notification of consents, in cases of consent revocation and expiration. \n",
 					"routing": {
@@ -99,8 +99,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consents Hiu Notify",
-					"value": "POST V 0 5 Consents Hiu Notify",
+					"name": "POST v0 5 Consents Hiu Notify",
+					"value": "POST v0 5 Consents Hiu Notify",
 					"action": "Consent notification",
 					"description": "Health information user will get notified about the consent request granted or denied, consent revoked, consent expired. \n1. For consent request grant, status=GRANTED, consentRequestId=<consent-request-id>, and consentArtefacts is an array of generated consent artefact Ids.\n2. For consent request expiry, status=EXPIRED, consentRequestId=<consent-request-id>\n3. For consent request denied, status=DENIED, consentRequestId=<consent-request-id>\n4. For consent revocation, status=REVOKED, consentArtefacts is an array of revoked consent artefact ids\n",
 					"routing": {
@@ -111,8 +111,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consents Hiu On Notify",
-					"value": "POST V 0 5 Consents Hiu On Notify",
+					"name": "POST v0 5 Consents Hiu On Notify",
+					"value": "POST v0 5 Consents Hiu On Notify",
 					"action": "Consent notification",
 					"description": "This API is called by HIU as acknowledgement to consent notifications, specifically for cases when consent is REVOKED or EXPIRED.\n",
 					"routing": {
@@ -123,8 +123,8 @@ export const consentFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Consents On Fetch",
-					"value": "POST V 0 5 Consents On Fetch",
+					"name": "POST v0 5 Consents On Fetch",
+					"value": "POST v0 5 Consents On Fetch",
 					"action": "Result of fetch request for a consent artefact",
 					"description": "Must contain either consentDetail or error. Possible reason of errors are \n1. consentId passed through /fetch is invalid\n",
 					"routing": {
@@ -151,7 +151,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Init"
+						"POST v0 5 Consent Requests Init"
 					]
 				}
 			}
@@ -176,7 +176,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Init"
+						"POST v0 5 Consent Requests Init"
 					]
 				}
 			}
@@ -201,7 +201,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Init"
+						"POST v0 5 Consent Requests Init"
 					]
 				}
 			}
@@ -226,14 +226,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Init"
+						"POST v0 5 Consent Requests Init"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "499a5a4a-7dda-4f20-9b67-e24589627061",
@@ -252,7 +252,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Init"
+						"POST v0 5 Consent Requests Init"
 					]
 				}
 			}
@@ -278,7 +278,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Init"
+						"POST v0 5 Consent Requests Init"
 					]
 				}
 			}
@@ -297,7 +297,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
@@ -322,7 +322,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
@@ -347,7 +347,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
@@ -371,7 +371,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
@@ -395,14 +395,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -421,7 +421,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
@@ -446,7 +446,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
@@ -472,7 +472,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Init"
+						"POST v0 5 Consent Requests On Init"
 					]
 				}
 			}
@@ -491,7 +491,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
@@ -516,7 +516,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
@@ -541,7 +541,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
@@ -565,7 +565,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
@@ -589,14 +589,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -615,7 +615,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
@@ -640,7 +640,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
@@ -666,7 +666,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests On Status"
+						"POST v0 5 Consent Requests On Status"
 					]
 				}
 			}
@@ -685,7 +685,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Status"
+						"POST v0 5 Consent Requests Status"
 					]
 				}
 			}
@@ -710,7 +710,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Status"
+						"POST v0 5 Consent Requests Status"
 					]
 				}
 			}
@@ -735,14 +735,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Status"
+						"POST v0 5 Consent Requests Status"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Consent Request Id",
+			"displayName": "Consent Request ID",
 			"name": "consentRequestId",
 			"type": "string",
 			"default": "",
@@ -760,14 +760,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Status"
+						"POST v0 5 Consent Requests Status"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -786,7 +786,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Status"
+						"POST v0 5 Consent Requests Status"
 					]
 				}
 			}
@@ -812,7 +812,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consent Requests Status"
+						"POST v0 5 Consent Requests Status"
 					]
 				}
 			}
@@ -831,7 +831,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Fetch"
+						"POST v0 5 Consents Fetch"
 					]
 				}
 			}
@@ -856,7 +856,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Fetch"
+						"POST v0 5 Consents Fetch"
 					]
 				}
 			}
@@ -881,14 +881,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Fetch"
+						"POST v0 5 Consents Fetch"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Consent Id",
+			"displayName": "Consent ID",
 			"name": "consentId",
 			"type": "string",
 			"default": "",
@@ -906,14 +906,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Fetch"
+						"POST v0 5 Consents Fetch"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -932,7 +932,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Fetch"
+						"POST v0 5 Consents Fetch"
 					]
 				}
 			}
@@ -958,7 +958,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Fetch"
+						"POST v0 5 Consents Fetch"
 					]
 				}
 			}
@@ -977,7 +977,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip Notify"
+						"POST v0 5 Consents Hip Notify"
 					]
 				}
 			}
@@ -1002,7 +1002,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip Notify"
+						"POST v0 5 Consents Hip Notify"
 					]
 				}
 			}
@@ -1027,7 +1027,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip Notify"
+						"POST v0 5 Consents Hip Notify"
 					]
 				}
 			}
@@ -1052,14 +1052,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip Notify"
+						"POST v0 5 Consents Hip Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1078,7 +1078,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip Notify"
+						"POST v0 5 Consents Hip Notify"
 					]
 				}
 			}
@@ -1104,7 +1104,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip Notify"
+						"POST v0 5 Consents Hip Notify"
 					]
 				}
 			}
@@ -1123,7 +1123,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
@@ -1148,7 +1148,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
@@ -1173,7 +1173,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
@@ -1197,7 +1197,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
@@ -1221,14 +1221,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1247,7 +1247,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
@@ -1272,7 +1272,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
@@ -1298,7 +1298,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hip On Notify"
+						"POST v0 5 Consents Hip On Notify"
 					]
 				}
 			}
@@ -1317,7 +1317,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu Notify"
+						"POST v0 5 Consents Hiu Notify"
 					]
 				}
 			}
@@ -1342,7 +1342,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu Notify"
+						"POST v0 5 Consents Hiu Notify"
 					]
 				}
 			}
@@ -1367,7 +1367,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu Notify"
+						"POST v0 5 Consents Hiu Notify"
 					]
 				}
 			}
@@ -1392,14 +1392,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu Notify"
+						"POST v0 5 Consents Hiu Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1418,7 +1418,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu Notify"
+						"POST v0 5 Consents Hiu Notify"
 					]
 				}
 			}
@@ -1444,7 +1444,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu Notify"
+						"POST v0 5 Consents Hiu Notify"
 					]
 				}
 			}
@@ -1463,7 +1463,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
@@ -1488,7 +1488,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
@@ -1513,7 +1513,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
@@ -1537,7 +1537,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
@@ -1561,14 +1561,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1587,7 +1587,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
@@ -1612,7 +1612,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
@@ -1638,7 +1638,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents Hiu On Notify"
+						"POST v0 5 Consents Hiu On Notify"
 					]
 				}
 			}
@@ -1657,7 +1657,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}
@@ -1682,7 +1682,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}
@@ -1707,7 +1707,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}
@@ -1731,7 +1731,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}
@@ -1755,14 +1755,14 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -1781,7 +1781,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}
@@ -1806,7 +1806,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}
@@ -1832,7 +1832,7 @@ export const consentFlowDescription: INodeProperties[] = [
 						"Consent Flow"
 					],
 					"operation": [
-						"POST V 0 5 Consents On Fetch"
+						"POST v0 5 Consents On Fetch"
 					]
 				}
 			}

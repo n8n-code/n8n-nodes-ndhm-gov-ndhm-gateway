@@ -15,8 +15,8 @@ export const servicesDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "GET V 0 5 Hi Services",
-					"value": "GET V 0 5 Hi Services",
+					"name": "GET v0 5 Hi Services",
+					"value": "GET v0 5 Hi Services",
 					"action": "Get bridge service details/profile by the serviceId provided.",
 					"description": "This API is meant for displaying the bridge service details by the serviceId provided .\n",
 					"routing": {
@@ -43,7 +43,7 @@ export const servicesDescription: INodeProperties[] = [
 						"Services"
 					],
 					"operation": [
-						"GET V 0 5 Hi Services"
+						"GET v0 5 Hi Services"
 					]
 				}
 			}
@@ -68,13 +68,13 @@ export const servicesDescription: INodeProperties[] = [
 						"Services"
 					],
 					"operation": [
-						"GET V 0 5 Hi Services"
+						"GET v0 5 Hi Services"
 					]
 				}
 			}
 		},
 		{
-			"displayName": "Service Id",
+			"displayName": "Service ID",
 			"name": "service-id",
 			"required": true,
 			"default": "",
@@ -85,7 +85,7 @@ export const servicesDescription: INodeProperties[] = [
 						"Services"
 					],
 					"operation": [
-						"GET V 0 5 Hi Services"
+						"GET v0 5 Hi Services"
 					]
 				}
 			}

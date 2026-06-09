@@ -15,8 +15,8 @@ export const dataFlowDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "POST V 0 5 Health Information Cm On Request",
-					"value": "POST V 0 5 Health Information Cm On Request",
+					"name": "POST v0 5 Health Information Cm On Request",
+					"value": "POST v0 5 Health Information Cm On Request",
 					"action": "Health information data request",
 					"description": "Callback API for acknowledgement of Health information request of HIU. CM calls this API when it has validated the Health Information request given the consent id. Either the **hiRequest** or **error** would need to be specified. If the health info request was valid, then the ***hiRequest.transactionId*** specifies the transaction context against which HIP would send over the data.  Possible cases of errors are\n  1. **Invalid consent artefact id**\n  2. **Consent has expired**\n  3. **Date ranges are invalid**\n",
 					"routing": {
@@ -27,8 +27,8 @@ export const dataFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Health Information Cm Request",
-					"value": "POST V 0 5 Health Information Cm Request",
+					"name": "POST v0 5 Health Information Cm Request",
+					"value": "POST v0 5 Health Information Cm Request",
 					"action": "Health information data request",
 					"description": "Request for Health information against a consent id. CM would generate a transactionId against each consent and pass it as trnasaction context / correlation id to the HIP and also return the same to HIU via /on-request. \n",
 					"routing": {
@@ -39,8 +39,8 @@ export const dataFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Health Information Hip On Request",
-					"value": "POST V 0 5 Health Information Hip On Request",
+					"name": "POST v0 5 Health Information Hip On Request",
+					"value": "POST v0 5 Health Information Hip On Request",
 					"action": "Health information data request",
 					"description": "API called by HIP to acknowledge Health information request receipt. Either the **hiRequest** or **error** must be specified. **hiRequest** element returns the same transactionId as before with a status indicating that the request is acknowledged.  \n",
 					"routing": {
@@ -51,8 +51,8 @@ export const dataFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Health Information Hip Request",
-					"value": "POST V 0 5 Health Information Hip Request",
+					"name": "POST v0 5 Health Information Hip Request",
+					"value": "POST v0 5 Health Information Hip Request",
 					"action": "Health information data request",
 					"description": "API called by CM to request Health information from HIP against a validated consent artefact. The transactionId is the correlation id that HIP should use use when pushing data to the **dataPushUrl**. \n",
 					"routing": {
@@ -63,8 +63,8 @@ export const dataFlowDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Health Information Notify",
-					"value": "POST V 0 5 Health Information Notify",
+					"name": "POST v0 5 Health Information Notify",
+					"value": "POST v0 5 Health Information Notify",
 					"action": "Notifications corresponding to events during data flow",
 					"description": "API called by HIU and HIP during data-transfer. \n1. HIP on transfer of data would send **sessionStatus** - one of [TRANSFERRED, FAILED]\n2. HIP would also send **hiStatus** for each *careContextReference* - on of [DELIVERED, ERRORED]\n3. HIU on receipt of data would send **sessionStatus** - one of [TRANSFERRED, FAILED]. For example, FAILED when if data was not sent or if invalid data was sent\n4. HIU would also send **hiStatus** for each *careContextReference* - one of [OK, ERRORED] \n",
 					"routing": {
@@ -91,7 +91,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
@@ -116,7 +116,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
@@ -141,7 +141,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
@@ -165,7 +165,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
@@ -189,14 +189,14 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "a1s2c932-2f70-3ds3-a3b5-2sfd46b12a18d",
@@ -214,7 +214,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
@@ -239,7 +239,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
@@ -265,7 +265,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm On Request"
+						"POST v0 5 Health Information Cm On Request"
 					]
 				}
 			}
@@ -284,7 +284,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm Request"
+						"POST v0 5 Health Information Cm Request"
 					]
 				}
 			}
@@ -309,7 +309,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm Request"
+						"POST v0 5 Health Information Cm Request"
 					]
 				}
 			}
@@ -334,7 +334,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm Request"
+						"POST v0 5 Health Information Cm Request"
 					]
 				}
 			}
@@ -359,14 +359,14 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm Request"
+						"POST v0 5 Health Information Cm Request"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "a1s2c932-2f70-3ds3-a3b5-2sfd46b12a18d",
@@ -384,7 +384,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm Request"
+						"POST v0 5 Health Information Cm Request"
 					]
 				}
 			}
@@ -410,7 +410,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Cm Request"
+						"POST v0 5 Health Information Cm Request"
 					]
 				}
 			}
@@ -429,7 +429,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
@@ -454,7 +454,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
@@ -479,7 +479,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
@@ -503,7 +503,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
@@ -527,14 +527,14 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -553,7 +553,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
@@ -578,7 +578,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
@@ -604,7 +604,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip On Request"
+						"POST v0 5 Health Information Hip On Request"
 					]
 				}
 			}
@@ -623,7 +623,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip Request"
+						"POST v0 5 Health Information Hip Request"
 					]
 				}
 			}
@@ -648,7 +648,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip Request"
+						"POST v0 5 Health Information Hip Request"
 					]
 				}
 			}
@@ -673,7 +673,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip Request"
+						"POST v0 5 Health Information Hip Request"
 					]
 				}
 			}
@@ -698,14 +698,14 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip Request"
+						"POST v0 5 Health Information Hip Request"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "a1s2c932-2f70-3ds3-a3b5-2sfd46b12a18d",
@@ -723,7 +723,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip Request"
+						"POST v0 5 Health Information Hip Request"
 					]
 				}
 			}
@@ -749,14 +749,14 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip Request"
+						"POST v0 5 Health Information Hip Request"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Transaction Id",
+			"displayName": "Transaction ID",
 			"name": "transactionId",
 			"type": "string",
 			"default": "a1s2c932-2f70-3ds3-a3b5-2sfd46b12a18d",
@@ -774,7 +774,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Hip Request"
+						"POST v0 5 Health Information Hip Request"
 					]
 				}
 			}
@@ -793,7 +793,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Notify"
+						"POST v0 5 Health Information Notify"
 					]
 				}
 			}
@@ -818,7 +818,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Notify"
+						"POST v0 5 Health Information Notify"
 					]
 				}
 			}
@@ -843,7 +843,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Notify"
+						"POST v0 5 Health Information Notify"
 					]
 				}
 			}
@@ -868,14 +868,14 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Notify"
+						"POST v0 5 Health Information Notify"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "499a5a4a-7dda-4f20-9b67-e24589627061",
@@ -894,7 +894,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Notify"
+						"POST v0 5 Health Information Notify"
 					]
 				}
 			}
@@ -920,7 +920,7 @@ export const dataFlowDescription: INodeProperties[] = [
 						"Data Flow"
 					],
 					"operation": [
-						"POST V 0 5 Health Information Notify"
+						"POST v0 5 Health Information Notify"
 					]
 				}
 			}

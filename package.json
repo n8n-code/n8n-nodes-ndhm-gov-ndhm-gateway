@@ -1,6 +1,6 @@
 {
   "name": "@n8n-dev/n8n-nodes-ndhm-gov-ndhm-gateway",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Gateway is the hub that routes/orchestrates the interaction between consent managers and API bridges. There are 5 categories of APIs; discovery, link, consent flow, data flow and monitoring. To re..",
   "license": "MIT",
   "homepage": "https://n8n-code.github.io/n8n-dev/#/n8n-nodes-ndhm-gov-ndhm-gateway",
@@ -11,7 +11,7 @@
     "n8n-community-node-package",
     "openapi",
     "swagger",
-    "api",
+    "API",
     "automation",
     "workflow",
     "ndhm-gov-ndhm-gateway"

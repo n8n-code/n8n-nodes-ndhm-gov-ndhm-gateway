@@ -15,8 +15,8 @@ export const profileDescription: INodeProperties[] = [
 			},
 			"options": [
 				{
-					"name": "POST V 0 5 Patients Profile On Share",
-					"value": "POST V 0 5 Patients Profile On Share",
+					"name": "POST v0 5 Patients Profile On Share",
+					"value": "POST v0 5 Patients Profile On Share",
 					"action": "Response to patient's share profile request",
 					"description": "Result of patient share profile request at HIP end.\n",
 					"routing": {
@@ -27,8 +27,8 @@ export const profileDescription: INodeProperties[] = [
 					}
 				},
 				{
-					"name": "POST V 0 5 Patients Profile Share",
-					"value": "POST V 0 5 Patients Profile Share",
+					"name": "POST v0 5 Patients Profile Share",
+					"value": "POST v0 5 Patients Profile Share",
 					"action": "Share patient profile details",
 					"description": "Request for sharing patient's profile details to HIP\n",
 					"routing": {
@@ -55,7 +55,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
@@ -80,7 +80,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
@@ -105,7 +105,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
@@ -130,7 +130,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
@@ -154,14 +154,14 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "5f7a535d-a3fd-416b-b069-c97d021fbacd",
@@ -180,7 +180,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
@@ -205,7 +205,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
@@ -231,7 +231,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile On Share"
+						"POST v0 5 Patients Profile On Share"
 					]
 				}
 			}
@@ -250,7 +250,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile Share"
+						"POST v0 5 Patients Profile Share"
 					]
 				}
 			}
@@ -275,7 +275,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile Share"
+						"POST v0 5 Patients Profile Share"
 					]
 				}
 			}
@@ -300,7 +300,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile Share"
+						"POST v0 5 Patients Profile Share"
 					]
 				}
 			}
@@ -325,14 +325,14 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile Share"
+						"POST v0 5 Patients Profile Share"
 					]
 				}
 			}
 		},
 		{
 			"required": true,
-			"displayName": "Request Id",
+			"displayName": "Request ID",
 			"name": "requestId",
 			"type": "string",
 			"default": "499a5a4a-7dda-4f20-9b67-e24589627061",
@@ -351,7 +351,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile Share"
+						"POST v0 5 Patients Profile Share"
 					]
 				}
 			}
@@ -377,7 +377,7 @@ export const profileDescription: INodeProperties[] = [
 						"Profile"
 					],
 					"operation": [
-						"POST V 0 5 Patients Profile Share"
+						"POST v0 5 Patients Profile Share"
 					]
 				}
 			}
